@@ -1,0 +1,2280 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoWall Studio • Моята планета – въздух и вода (8. клас)</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 18px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -3px rgba(15, 23, 42, 0.04);
+    }
+
+    body.theme-green {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #d1fae5;
+      --bg: #ecfdf5;
+    }
+
+    body.theme-red {
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --primary-light: #fee2e2;
+      --bg: #fef2f2;
+    }
+
+    body.theme-purple {
+      --primary: #7c3aed;
+      --primary-dark: #6d28d9;
+      --primary-light: #ede9fe;
+      --bg: #f5f3ff;
+    }
+
+    body.theme-gold {
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --primary-light: #fef3c7;
+      --bg: #fffbeb;
+    }
+
+    body.theme-dark {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary-light: #1e3a5f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      transition: background-color 0.3s, color 0.3s;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Top Navbar */
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #06b6d4);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s, opacity 0.15s, background 0.2s;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    body.theme-dark .btn {
+      color: #e0f2fe;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff !important;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff !important;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff !important;
+    }
+
+    /* Player Registration & Live Score Bar */
+    .player-panel {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .player-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .reg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .input-box {
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+      min-width: 165px;
+      flex: 1;
+    }
+
+    .input-box:focus {
+      border-color: var(--primary);
+    }
+
+    .avatar-picker {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .av-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .av-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: scale(1.08);
+    }
+
+    .player-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .p-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .active-player-card {
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      color: #fff;
+      border-radius: 15px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ap-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ap-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .ap-score {
+      font-size: 1.35rem;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 11px;
+      border-radius: 10px;
+    }
+
+    .rank-bar-bg {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rank-bar-fill {
+      height: 100%;
+      background: #fde047;
+      width: 15%;
+      transition: width 0.4s ease;
+    }
+
+    /* Customizer Drawer */
+    .customizer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .customizer.open {
+      display: block;
+    }
+
+    .cust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--border);
+      cursor: pointer;
+    }
+
+    /* Topic Filter & Game Switcher */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .topic-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .topic-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .game-tab {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.15s;
+      color: var(--text);
+    }
+
+    .game-tab:hover {
+      border-color: var(--primary);
+    }
+
+    .game-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+    }
+
+    .game-tab span.ico {
+      font-size: 1.35rem;
+    }
+
+    .game-tab div b {
+      display: block;
+      font-size: 0.86rem;
+    }
+
+    .game-tab div small {
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    /* Main Stage */
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-height: 430px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hud-badge {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    /* Wordwall Open the Box Grid */
+    .ww-classroom {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 45%, #e0f2fe 45%, #bae6fd 100%);
+      border-radius: 18px;
+      padding: 18px 14px;
+      border: 2px solid #f59e0b;
+      position: relative;
+    }
+
+    body.theme-dark .ww-classroom {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border-color: #38bdf8;
+    }
+
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 620px) {
+      .boxes-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+    }
+
+    .ww-box {
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 4px solid #0284c7;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #0f172a;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.18s, box-shadow 0.18s;
+      user-select: none;
+    }
+
+    .ww-box::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(135deg, transparent 50%, rgba(15, 23, 42, 0.18) 50%);
+      border-bottom-right-radius: 9px;
+    }
+
+    .ww-box:hover:not(.opened) {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .ww-box.c1 { border-color: #0284c7; }
+    .ww-box.c2 { border-color: #10b981; }
+    .ww-box.c3 { border-color: #f59e0b; }
+    .ww-box.c4 { border-color: #ec4899; }
+    .ww-box.c5 { border-color: #8b5cf6; }
+
+    .ww-box.opened {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: #64748b;
+      box-shadow: none;
+      cursor: default;
+      transform: scale(0.95);
+    }
+
+    .ww-box small {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Question Card & Options */
+    .q-card {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .q-topic-tag {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    body.theme-dark .q-topic-tag {
+      color: #7dd3fc;
+    }
+
+    .q-visual {
+      width: 100%;
+      max-height: 155px;
+      margin: 8px 0 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .opt-btn.correct {
+      background: #10b981 !important;
+      border-color: #059669 !important;
+      color: #fff !important;
+    }
+
+    .opt-btn.wrong {
+      background: #ef4444 !important;
+      border-color: #dc2626 !important;
+      color: #fff !important;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .explain-box {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: var(--primary-light);
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Wheel */
+    .wheel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wheel-pointer {
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 28px solid #ef4444;
+      margin-bottom: -14px;
+      z-index: 5;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.25));
+    }
+
+    #wheelSvg {
+      width: 310px;
+      height: 310px;
+      max-width: 82vw;
+      max-height: 82vw;
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.14, 0.99);
+    }
+
+    /* Matching */
+    .match-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .match-item {
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: 0.15s;
+    }
+
+    .match-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: scale(1.02);
+    }
+
+    .match-item.matched {
+      background: #d1fae5;
+      border-color: #10b981;
+      color: #065f46;
+      cursor: default;
+    }
+
+    /* Memory Cards */
+    .mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 560px) {
+      .mem-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mem-card {
+      min-height: 92px;
+      border-radius: 14px;
+      border: 2px solid var(--primary);
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mem-card.flipped {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .mem-card.done {
+      background: #10b981;
+      border-color: #059669;
+      color: #fff;
+      cursor: default;
+    }
+
+    /* Whack a cloud */
+    .cloud-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 540px;
+      margin: 14px auto;
+    }
+
+    .cloud-hole {
+      height: 105px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #bae6fd, #e0f2fe);
+      border: 2px solid #7dd3fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: 800;
+      color: #0f172a;
+      padding: 8px;
+      text-align: center;
+      transition: transform 0.1s;
+    }
+
+    .cloud-hole:active {
+      transform: scale(0.95);
+    }
+
+    /* Leaderboard & Info Section */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    body.theme-dark th {
+      color: #e0f2fe;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--card);
+      color: var(--text);
+      border-radius: 22px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      border: 2px solid var(--primary);
+    }
+
+    /* Floating score popup */
+    .float-pts {
+      position: fixed;
+      top: 84px;
+      right: 24px;
+      background: #10b981;
+      color: #fff;
+      font-weight: 900;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 20px rgba(16, 185, 129, 0.35);
+      z-index: 200;
+      animation: popUp 1.3s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes popUp {
+      0% { opacity: 0; transform: translateY(12px) scale(0.85); }
+      20% { opacity: 1; transform: translateY(0) scale(1.05); }
+      80% { opacity: 1; transform: translateY(-10px) scale(1); }
+      100% { opacity: 0; transform: translateY(-24px) scale(0.95); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🌍</div>
+        <div>
+          <h1>Моята планета – въздух и вода</h1>
+          <p>Интерактивен проект по география и икономика • 8. клас</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="musicBtn" onclick="toggleMusic()">🎵 Музика: OFF</button>
+        <button class="btn" id="sfxBtn" onclick="toggleSfx()">🔊 Звуци: ON</button>
+        <button class="btn" onclick="toggleCustomizer()">🎨 Персонализирай</button>
+        <button class="btn btn-accent" onclick="openRubricModal()">📋 Критерии (100 т.)</button>
+      </div>
+    </header>
+
+    <!-- Player Registration & Live Points -->
+    <section class="player-panel">
+      <div>
+        <div style="font-weight:800; font-size:0.95rem;">👤 Запиши име / отбор и трупай точки на живо:</div>
+        <div class="reg-row">
+          <input type="text" id="playerNameInput" class="input-box" placeholder="Напр. Николай 8а или Отбор Атмосфера" maxlength="26" />
+          <div class="avatar-picker" id="avatarPicker"></div>
+          <button class="btn btn-primary" onclick="registerPlayer()">✅ Запиши</button>
+        </div>
+        <div class="player-chips" id="playerChips"></div>
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; color:var(--muted); margin-top:8px; cursor:pointer;">
+          <input type="checkbox" id="autoRotateChk" />
+          🔄 Автоматично сменяй играча след всеки въпрос (за игра в клас)
+        </label>
+      </div>
+
+      <div class="active-player-card">
+        <div class="ap-top">
+          <div>
+            <div style="font-size:0.75rem; opacity:0.88; text-transform:uppercase; font-weight:700;">Активен изследовател</div>
+            <div class="ap-name" id="activePlayerLabel">🌍 Гост изследовател</div>
+          </div>
+          <div class="ap-score" id="activeScoreLabel">0 т.</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700;">
+          <span id="activeRankLabel">Ниво 1: Млад изследовател</span>
+          <span id="activeStreakLabel">🔥 Серия: 0</span>
+        </div>
+        <div class="rank-bar-bg">
+          <div class="rank-bar-fill" id="rankBarFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customizer Drawer -->
+    <section class="customizer" id="customizerPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:1rem;">🎨 Студио Персонализатор на сайта</h3>
+        <button class="btn" onclick="toggleCustomizer()">✖ Затвори</button>
+      </div>
+      <div class="cust-grid">
+        <div>
+          <b style="font-size:0.85rem;">Цветова тема на интерфейса:</b>
+          <div class="swatch-row">
+            <div class="swatch" style="background:#0284c7" title="Небесно синьо" onclick="setTheme('')"></div>
+            <div class="swatch" style="background:#059669" title="Изумрудено зелено" onclick="setTheme('theme-green')"></div>
+            <div class="swatch" style="background:#dc2626" title="Рубинено червено" onclick="setTheme('theme-red')"></div>
+            <div class="swatch" style="background:#7c3aed" title="Космическо лилаво" onclick="setTheme('theme-purple')"></div>
+            <div class="swatch" style="background:#d97706" title="Слънчево златно" onclick="setTheme('theme-gold')"></div>
+            <div class="swatch" style="background:#0f172a" title="Тъмен режим" onclick="setTheme('theme-dark')"></div>
+            <input type="color" id="customColorPicker" value="#0284c7" title="Избери свой цвят" onchange="setCustomColor(this.value)" style="width:32px;height:32px;border:none;cursor:pointer;background:none;" />
+          </div>
+        </div>
+        <div>
+          <b style="font-size:0.85rem;">Мелодия на фоновата музика:</b>
+          <div class="swatch-row">
+            <select id="melodySelect" class="input-box" style="min-width:160px; padding:7px 10px;" onchange="changeMelody()">
+              <option value="sky">1. Небесна хармония</option>
+              <option value="ocean">2. Океански бриз</option>
+              <option value="quest">3. Приключение в 8. клас</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <b style="font-size:0.85rem;">Собствена снимка за фон:</b>
+          <div class="swatch-row">
+            <input type="file" accept="image/*" onchange="uploadBg(event)" style="font-size:0.8rem;" />
+            <button class="btn" onclick="clearBg()" style="padding:6px 10px; font-size:0.78rem;">Изчисти</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic Filter -->
+    <div class="filter-bar">
+      <span style="font-weight:800; font-size:0.85rem; color:var(--muted);">📚 Раздел:</span>
+      <button class="topic-pill active" onclick="setTopic('all', this)">Всички теми (45 въпроса)</button>
+      <button class="topic-pill" onclick="setTopic('atmo', this)">1. Атмосферата (15)</button>
+      <button class="topic-pill" onclick="setTopic('weather', this)">2. Времето и климатът (15)</button>
+      <button class="topic-pill" onclick="setTopic('hydro', this)">3. Хидросферата (15)</button>
+    </div>
+
+    <!-- 10 Games Switcher -->
+    <div class="games-grid" id="gamesGrid"></div>
+
+    <!-- Interactive Game Stage -->
+    <main class="stage" id="gameStage"></main>
+
+    <!-- Bottom Leaderboard & Curious Facts -->
+    <section class="bottom-grid">
+      <div class="panel-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:1.02rem;">🏆 Табло с резултати (Класация)</h3>
+          <button class="btn" style="padding:5px 10px; font-size:0.78rem;" onclick="resetLeaderboard()">Нулирай</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Място</th>
+              <th>Име / Отбор</th>
+              <th>Верни</th>
+              <th>Точки</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel-box">
+        <h3 style="font-size:1.02rem;">💡 Любопитни географски факти</h3>
+        <div id="factCard" style="margin-top:10px; padding:14px; border-radius:14px; background:var(--bg); border:1px solid var(--border); line-height:1.5; font-size:0.9rem;"></div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="nextFact()">➡️ Следващ любопитен факт</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal for Box Question & Rubric -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBg(event)">
+    <div class="modal-card" id="modalContent"></div>
+  </div>
+
+  <script>
+    // ==================== 45 GEOGRAPHY QUESTIONS (8th GRADE) ====================
+    const QUESTIONS = [
+      // 1. ATMOSPHERE (15)
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Кои два газа съставят общо 99% от обема на сухия въздух в атмосферата?', opts: ['Азот (78%) и кислород (21%)', 'Кислород (50%) и въглероден диоксид (49%)', 'Водород (78%) и хелий (21%)', 'Аргон (60%) и озон (39%)'], ans: 0, exp: 'Азотът е около 78%, кислородът – около 21%, а останалият 1% са аргон, въглероден диоксид и други газове.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'В кой слой на атмосферата се формират облаците, валежите и времето?', opts: ['Стратосфера', 'Тропосфера', 'Мезосфера', 'Екзосфера'], ans: 1, exp: 'Тропосферата е най-ниският слой (8–18 km) и съдържа около 80% от масата на атмосферата и почти всички водни пари.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Как се изменя температурата на въздуха в тропосферата с увеличаване на надморската височина?', opts: ['Повишава се с 1 °C на 100 m', 'Остава постоянна', 'Понижава се средно с 0,6 °C на всеки 100 m', 'Рязко скача до +50 °C'], ans: 2, exp: 'Вертикалният температурен градиент в тропосферата е средно 0,6 °C на 100 метра височина.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Къде се намира защитният озонов слой, който поглъща вредните ултравиолетови (UV) лъчи?', opts: ['В тропосферата', 'В стратосферата (на 20–30 km)', 'В термосферата', 'На морското равнище'], ans: 1, exp: 'Озоновият екран е разположен в стратосферата и предпазва живите организми на Земята от UV радиацията.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Кой слой на атмосферата е най-студен (до -90 °C) и в него изгарят повечето метеорити?', opts: ['Мезосфера', 'Тропосфера', 'Стратосфера', 'Екзосфера'], ans: 0, exp: 'В мезосферата (50–80 km) температурата пада до -90 °C, а триенето във въздуха изгаря метеоритите („падащи звезди“).' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'В кой атмосферен слой се наблюдават полярните сияния и летят орбиталните станции?', opts: ['Тропосфера', 'Стратосфера', 'Термосфера (йоносфера)', 'Подземната хидросфера'], ans: 2, exp: 'В термосферата заредените слънчеви частици предизвикват красивите полярни сияния.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Кой газ в атмосферата е основен за дишането на организмите и горенето?', opts: ['Азот', 'Кислород', 'Аргон', 'Хелий'], ans: 1, exp: 'Кислородът (21%) се отделя при фотосинтезата на растенията и е жизненоважен за дишането.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Каква е ролята на въглеродния диоксид (CO₂) и водните пари за топлинния баланс на Земята?', opts: ['Охлаждат планетата до -100 °C', 'Създават естествен парников ефект', 'Спират въртенето на Земята', 'Превръщат азота в злато'], ans: 1, exp: 'Парниковите газове задържат част от топлината и поддържат средната температура на Земята около +15 °C вместо -18 °C.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Кой е най-външният слой на атмосферата, който постепенно преминава в космическото пространство?', opts: ['Тропосфера', 'Екзосфера', 'Мезосфера', 'Стратосфера'], ans: 1, exp: 'Екзосферата започва над 600–800 km и е границата между земната атмосфера и Космоса.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Над кой пояс на Земята тропосферата е най-дебела (до 16–18 km)?', opts: ['Над полюсите', 'Над Екватора', 'Над умерените ширини', 'Над Антарктида'], ans: 1, exp: 'Поради силното нагряване и издигане на топлия въздух тропосферата над Екватора достига 16–18 km.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Как се нарича уредът за измерване на атмосферното налягане?', opts: ['Термометър', 'Барометър', 'Хигрометър', 'Дъждомер'], ans: 1, exp: 'Барометърът измерва атмосферното налягане в хектопаскали (hPa) или милиметри живачен стълб.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Каква е стойността на нормалното атмосферно налягане на морското равнище?', opts: ['1013 hPa (760 mmHg)', '500 hPa', '2000 hPa', '100 hPa'], ans: 0, exp: 'Нормалното атмосферно налягане при 0 m надморска височина и 15 °C е 1013,25 hPa.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Как се променя атмосферното налягане при изкачване на висок връх като Мусала (2925 m)?', opts: ['Увеличава се двойно', 'Понижава се, защото въздушният стълб намалява', 'Не се променя', 'Става отрицателно'], ans: 1, exp: 'С височината въздухът става по-разреден и налягането спада с около 1 hPa на всеки 8–10 m.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Какво представлява смогът в големите градове?', opts: ['Чиста планинска мъгла', 'Замърсяване на въздуха от дим, изгорели газове и мъгла', 'Вид висок перест облак', 'Полярно сияние'], ans: 1, exp: 'Смогът е опасно замърсяване на приземния въздух от транспорта, индустрията и отоплението.' },
+      { t: 'atmo', topic: '1. Атмосферата', svg: 'layers', q: 'Кой процес обогатява атмосферата със свободен кислород?', opts: ['Вулканизмът', 'Фотосинтезата на зелените растения и фитопланктона', 'Горенето на въглища', 'Изпарението от океана'], ans: 1, exp: 'Зелените растения и океанският фитопланктон поглъщат CO₂ и отделят кислород.' },
+
+      // 2. WEATHER & CLIMATE (15)
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Каква е основната разлика между „време“ и „климат“?', opts: ['Няма разлика', 'Времето е моментното състояние на атмосферата, а климатът е многогодишният режим', 'Климатът се мени всеки час', 'Времето се отнася само за океана'], ans: 1, exp: 'Времето се променя за часове и дни, докато климатът се определя на база наблюдения за поне 30 години.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Какво представлява вятърът?', opts: ['Вертикално движение на облаците', 'Хоризонтално движение на въздуха от високо към ниско налягане', 'Въртене на Земята около Слънцето', 'Течение в Световния океан'], ans: 1, exp: 'Въздухът винаги се стреми да се придвижи от област с високо атмосферно налягане към област с ниско.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'С кой уред се измерва скоростта на вятъра?', opts: ['Анемометър', 'Барометър', 'Ветропоказател', 'Психометър'], ans: 0, exp: 'Анемометърът измерва скоростта на вятъра (в m/s или km/h), а ветропоказателят показва посоката му.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Кои ветрове сменят посоката си два пъти годишно (лятото духат от океана, зимата – от сушата)?', opts: ['Пасатите', 'Мусоните', 'Бризите', 'Полярните ветрове'], ans: 1, exp: 'Мусоните са сезонни ветрове (най-типични за Южна и Югоизточна Азия), носещи обилни летни валежи.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Кои ветрове духат постоянно от тропиците към Екватора?', opts: ['Пасати', 'Западни ветрове', 'Фьон', 'Бора'], ans: 0, exp: 'Пасатите са постоянни ветрове, които духат от областите с високо налягане около 30° с.ш. и ю.ш. към Екватора.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Как се нарича крайбрежният вятър, който сменя посоката си два пъти в денонощието?', opts: ['Мусон', 'Бриз', 'Пасат', 'Ураган'], ans: 1, exp: 'Денем морският бриз духа от по-хладното море към сушата, а нощем – от сушата към морето.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Колко са основните климатични пояси на Земята (по класификацията на Алисов)?', opts: ['2', '4 (екваториален, тропичен, умерен, полярен)', '7', '12'], ans: 1, exp: 'Основните пояси са 4 (екваториален, тропичен, умерен и полярен), а между тях има 3 преходни пояса.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'В кой климатичен пояс се намира по-голямата част от територията на България?', opts: ['Екваториален', 'Умерен (и преходно-средиземноморски на юг)', 'Субполярен', 'Тропичен пустинен'], ans: 1, exp: 'България попада в умерения климатичен пояс, а в най-южните части се усеща средиземноморско влияние.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Кой е главният климатообразуващ фактор, от който зависи ъгълът на падане на слънчевите лъчи?', opts: ['Географската ширина', 'Броят на реките', 'Видът на почвите', 'Населението'], ans: 0, exp: 'Географската ширина определя колко слънчева радиация получава дадена територия.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Какво означават линиите на синоптичната карта, свързващи точки с еднакво атмосферно налягане?', opts: ['Изотерми', 'Изобари', 'Изохиети', 'Меридиани'], ans: 1, exp: 'Изобарите свързват точки с еднакво налягане и очертават циклоните (Н) и антициклоните (В).' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Какво време обикновено носи антициклонът (област с високо атмосферно налягане)?', opts: ['Бурно и дъждовно', 'Тихо, слънчево и без валежи', 'Торнадо и градушка', 'Непрекъснати гръмотевици'], ans: 1, exp: 'В антициклона въздухът се спуска надолу, затопля се и разсейва облаците – времето е ясно и сухо.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Кой уред измерва количеството паднали валежи в литри на квадратен метър (l/m² или mm)?', opts: ['Дъждомер', 'Анемометър', 'Барограф', 'Термометър'], ans: 0, exp: '1 милиметър валеж се равнява на 1 литър вода върху площ от 1 квадратен метър.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Как се наричат линиите на климатична карта, свързващи места с еднаква температура на въздуха?', opts: ['Изотерми', 'Изобари', 'Хоризонтали', 'Паралели'], ans: 0, exp: 'Изотермите показват разпределението на средните януарски и юлски температури по Земята.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Кой климатичен пояс се характеризира с целогодишно горещо и влажно време с ежедневни следобедни валежи?', opts: ['Екваториален', 'Полярен', 'Умерен континентален', 'Субполярен'], ans: 0, exp: 'В екваториалния пояс температурите са около 26–28 °C целогодишно, а валежите надхвърлят 2000 mm.' },
+      { t: 'weather', topic: '2. Времето и климатът', svg: 'weather', q: 'Как влияят планините като Стара планина върху климата?', opts: ['Те са климатична преграда за студените северни въздушни маси', 'Повишават температурата с височината', 'Нямат никакво влияние', 'Пресушават Черно море'], ans: 0, exp: 'Стара планина спира част от студените северни нахлувания и прави климата в Южна България по-мек.' },
+
+      // 3. HYDROSPHERE (15)
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Каква част от повърхността на планетата Земя е покрита с вода?', opts: ['Около 29%', 'Около 50%', 'Около 71%', 'Около 95%'], ans: 2, exp: 'Около 71% от земната повърхност (361 млн. km²) е заета от Световния океан, затова Земята се нарича „Синята планета“.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Какъв процент от цялата вода на Земята е сладка вода?', opts: ['Около 2,5%', 'Около 25%', 'Около 50%', 'Около 71%'], ans: 0, exp: '97,5% от водата е солена (в океаните и моретата), а едва 2,5% е сладка.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Къде се съхранява най-големият запас от сладка вода на планетата?', opts: ['В реките и езерата', 'В ледниците и полярните ледени шапки (около 69% от сладката вода)', 'В облаците', 'В язовирите'], ans: 1, exp: 'Около 69% от сладката вода е заключена в ледниците на Антарктида, Гренландия и високите планини.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Кой е основният двигател на кръговрата на водата в природата?', opts: ['Слънчевата енергия и силата на тежестта (гравитацията)', 'Въртенето на Луната', 'Морските кораби', 'Вятърните турбини'], ans: 0, exp: 'Слънцето изпарява водата, а гравитацията я връща на Земята под формата на валежи и речен отток.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Как се нарича процесът на преминаване на водните пари от газообразно в течно състояние при охлаждане?', opts: ['Изпарение', 'Кондензация', 'Инфилтрация', 'Замръзване'], ans: 1, exp: 'При кондензацията водните пари се превръщат в миниатюрни водни капки и образуват облаци и мъгла.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Кой е най-големият и най-дълбок океан на Земята?', opts: ['Атлантическият океан', 'Индийският океан', 'Тихият океан', 'Северният ледовит океан'], ans: 2, exp: 'Тихият океан заема почти половината от площта на Световния океан и в него се намира Марианската падина.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Каква е средната соленост на водата в Световния океан?', opts: ['5 промила (5‰)', '18 промила (18‰)', '35 промила (35‰ – 35 g сол в 1 литър вода)', '100 промила (100‰)'], ans: 2, exp: 'Средната океанска соленост е 35‰, докато в Черно море е по-ниска – около 17–18‰.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Кое мощно топло океанско течение затопля климата на Западна и Северна Европа?', opts: ['Гълфстрийм (и Северноатлантическото течение)', 'Хумболтовото течение', 'Лабрадорското течение', 'Бенгелското течение'], ans: 0, exp: 'Гълфстрийм пренася топли тропични води на североизток и прави зимите в Европа много по-меки.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Каква е основната причина за възникването на приливите и отливите в океаните?', opts: ['Подводните вулкани', 'Гравитационното привличане на Луната и Слънцето', 'Постоянните ветрове', 'Речните устия'], ans: 1, exp: 'Привличането на Луната (и в по-малка степен на Слънцето) предизвиква периодично покачване и спадане на морското ниво.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Кое е най-дълбокото място в Световния океан (около 11 022 m)?', opts: ['Марианската падина в Тихия океан', 'Пуерториканската падина', 'Черноморската котловина', 'Байкалската падина'], ans: 0, exp: 'Бездната Чалънджър в Марианската падина е най-дълбоката точка на земната кора.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Как се нарича границата между два съседни речни басейна?', opts: ['Вододел', 'Устие', 'Извор', 'Приток'], ans: 0, exp: 'Вододелът (обикновено планинско било) разделя водите, които се оттичат към различни реки или морета.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Кое е най-дълбокото и най-голямо по обем сладководно езеро в света?', opts: ['Езерото Байкал (1642 m)', 'Виктория', 'Женевското езеро', 'Сребърна'], ans: 0, exp: 'Байкал съдържа около 20% от незамръзналата повърхностна сладка вода на Земята.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Какво представляват подземните води, които излизат на повърхността под налягане?', opts: ['Артезиански води', 'Ледници', 'Морски вълни', 'Атмосферна влага'], ans: 0, exp: 'Артезианските води са затворени между два водонепропускливи пласта и при сондиране бликат нагоре.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Коя от следните мерки помага най-ефективно за опазване на водните ресурси?', opts: ['Изграждане на пречиствателни станции и пестене на водата', 'Изхвърляне на пластмаса в реките', 'Изсичане на горите край изворите', 'Неконтролирано торене с химикали'], ans: 0, exp: 'Пречистването на отпадъчните води, капковото напояване и опазването на горите пазят чистата вода.' },
+      { t: 'hydro', topic: '3. Хидросферата', svg: 'hydro', q: 'Какъв е процентът на достъпната течна сладка вода (в реки, езера и плитки подземни води) спрямо всичката вода на Земята?', opts: ['Под 1% (около 0,3–0,7%)', 'Около 30%', 'Около 50%', 'Около 75%'], ans: 0, exp: 'По-малко от 1% от всичката вода на планетата е лесно достъпна сладка вода за хората и екосистемите.' }
+    ];
+
+    const FACTS = [
+      '🌍 Ако съберем цялата вода на Земята в една сфера, диаметърът ѝ ще бъде едва около 1385 km – по-малко от разстоянието между София и Лондон!',
+      '⚡ Всяка секунда на Земята удрят около 100 мълнии, а температурата в канала на мълнията достига 30 000 °C – 5 пъти по-горещо от повърхността на Слънцето!',
+      '🏔️ Връх Мусала (2925 m) е най-високият връх в България и на Балканския полуостров – температурата там е средно с около 15–17 °C по-ниска от тази в София.',
+      '🌊 Марианската падина в Тихия океан е толкова дълбока (11 022 m), че ако поставим връх Еверест на дъното ѝ, над върха му ще останат над 2 km вода!',
+      '🛡️ Без озоновия слой в стратосферата животът на сушата би бил невъзможен заради смъртоносната ултравиолетова радиация от Слънцето.',
+      '💧 Една капка вода прекарва средно около 9 дни в атмосферата, преди да падне отново като дъжд или сняг, но в ледниците може да остане хиляди години!'
+    ];
+
+    const GAMES = [
+      { id: 'box', ico: '📦', name: 'Отваряне на кутията', desc: '20 кутии + бонуси' },
+      { id: 'wheel', ico: '🎡', name: 'Случайно колело', desc: 'Завърти и отговори' },
+      { id: 'gameshow', ico: '🎬', name: 'Gameshow викторина', desc: '10 рунда + жокери' },
+      { id: 'match', ico: '🔗', name: 'Намери съвпадение', desc: 'Свържи понятията' },
+      { id: 'diagram', ico: '🌦️', name: 'Схеми и синоптик', desc: 'Слоеве и прогноза' },
+      { id: 'escape', ico: '🔐', name: 'Escape Room', desc: '3 стаи + сейф 7821' },
+      { id: 'memory', ico: '🃏', name: 'Обърни плочките', desc: 'Мемори двойки' },
+      { id: 'balloon', ico: '🎈', name: 'Спукай балона', desc: 'Метео балони' },
+      { id: 'cloud', ico: '☁️', name: 'Уцели облачето', desc: 'Бърза реакция' },
+      { id: 'flash', ico: '⚡', name: 'Светкавица Да/Не', desc: '60 сек. спринт' }
+    ];
+
+    const AVATARS = ['🌍', '🧭', '⛈️', '🌊', '🛰️', '🏔️', '🦅', '🚀'];
+
+    // ==================== STATE ====================
+    let state = {
+      topic: 'all',
+      game: 'box',
+      sfx: true,
+      music: false,
+      melody: 'sky',
+      factIdx: 0,
+      selectedAvatar: '🌍',
+      players: JSON.parse(localStorage.getItem('geowall_players_v2') || '[]'),
+      activePlayerId: null,
+      // Box state
+      boxes: [],
+      // Wheel state
+      wheelAngle: 0,
+      wheelSpinning: false,
+      // Gameshow state
+      gsRound: 0,
+      gsUsed5050: false,
+      gsUsed2x: false,
+      gsDoubleActive: false,
+      // Match state
+      matchLevel: 0,
+      matchSelLeft: null,
+      matchDone: [],
+      // Diagram state
+      diagMission: 0,
+      // Escape state
+      escRoom: 0,
+      escSolved: [false, false, false],
+      // Memory state
+      memCards: [],
+      memFlipped: [],
+      memMatched: [],
+      // Balloon / Cloud / Flash
+      flashScore: 0,
+      flashTime: 60,
+      flashTimer: null,
+      cloudTimer: null,
+      cloudActive: -1,
+      cloudTarget: null
+    };
+
+    if (state.players.length === 0) {
+      state.players = [
+        { id: 'guest', name: 'Гост изследовател', avatar: '🌍', score: 0, correct: 0, streak: 0 }
+      ];
+    }
+    state.activePlayerId = state.players[0].id;
+
+    // ==================== AUDIO SYNTHESIZER (WEB AUDIO API) ====================
+    let audioCtx = null;
+    let musicInterval = null;
+    let noteStep = 0;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.16, type = 'sine', vol = 0.12) {
+      if (!state.sfx) return;
+      try {
+        const ctx = getAudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function sfxCorrect() {
+      playTone(523.25, 0.12, 'triangle', 0.16);
+      setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.16), 90);
+      setTimeout(() => playTone(783.99, 0.22, 'triangle', 0.18), 180);
+    }
+
+    function sfxWrong() {
+      playTone(220, 0.18, 'sawtooth', 0.12);
+      setTimeout(() => playTone(174.6, 0.25, 'sawtooth', 0.12), 140);
+    }
+
+    function sfxClick() {
+      playTone(440, 0.06, 'sine', 0.08);
+    }
+
+    const MELODIES = {
+      sky: [261.6, 329.6, 392.0, 523.3, 493.9, 392.0, 329.6, 293.7],
+      ocean: [220.0, 261.6, 329.6, 392.0, 349.2, 293.7, 261.6, 246.9],
+      quest: [293.7, 369.9, 440.0, 587.3, 523.3, 440.0, 392.0, 329.6]
+    };
+
+    function toggleMusic() {
+      state.music = !state.music;
+      document.getElementById('musicBtn').textContent = state.music ? '🎵 Музика: ON' : '🎵 Музика: OFF';
+      if (state.music) {
+        startMusicLoop();
+      } else {
+        clearInterval(musicInterval);
+      }
+    }
+
+    function startMusicLoop() {
+      clearInterval(musicInterval);
+      noteStep = 0;
+      musicInterval = setInterval(() => {
+        if (!state.music) return;
+        try {
+          const ctx = getAudioCtx();
+          const seq = MELODIES[state.melody] || MELODIES.sky;
+          const freq = seq[noteStep % seq.length];
+          noteStep++;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.045, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.36);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.38);
+        } catch (e) {}
+      }, 420);
+    }
+
+    function changeMelody() {
+      state.melody = document.getElementById('melodySelect').value;
+      if (state.music) startMusicLoop();
+    }
+
+    function toggleSfx() {
+      state.sfx = !state.sfx;
+      document.getElementById('sfxBtn').textContent = state.sfx ? '🔊 Звуци: ON' : '🔇 Звуци: OFF';
+      if (state.sfx) sfxClick();
+    }
+
+    // ==================== PLAYER & POINTS SYSTEM ====================
+    function getActivePlayer() {
+      return state.players.find(p => p.id === state.activePlayerId) || state.players[0];
+    }
+
+    function savePlayers() {
+      localStorage.setItem('geowall_players_v2', JSON.stringify(state.players));
+    }
+
+    function renderAvatarPicker() {
+      const box = document.getElementById('avatarPicker');
+      box.innerHTML = AVATARS.map(av =>
+        `<button type="button" class="av-btn ${state.selectedAvatar === av ? 'active' : ''}" onclick="selectAvatar('${av}')">${av}</button>`
+      ).join('');
+    }
+
+    function selectAvatar(av) {
+      state.selectedAvatar = av;
+      sfxClick();
+      renderAvatarPicker();
+    }
+
+    function registerPlayer() {
+      const inp = document.getElementById('playerNameInput');
+      const raw = inp.value.trim();
+      if (!raw) {
+        inp.focus();
+        return;
+      }
+      const existing = state.players.find(p => p.name.toLowerCase() === raw.toLowerCase());
+      if (existing) {
+        state.activePlayerId = existing.id;
+      } else {
+        const newP = {
+          id: 'p_' + Date.now(),
+          name: raw,
+          avatar: state.selectedAvatar,
+          score: 0,
+          correct: 0,
+          streak: 0
+        };
+        state.players.push(newP);
+        state.activePlayerId = newP.id;
+      }
+      inp.value = '';
+      sfxCorrect();
+      savePlayers();
+      renderPlayerUI();
+    }
+
+    function switchPlayer(id) {
+      state.activePlayerId = id;
+      sfxClick();
+      renderPlayerUI();
+    }
+
+    function rotatePlayerIfEnabled() {
+      const chk = document.getElementById('autoRotateChk');
+      if (chk && chk.checked && state.players.length > 1) {
+        const idx = state.players.findIndex(p => p.id === state.activePlayerId);
+        const nextIdx = (idx + 1) % state.players.length;
+        state.activePlayerId = state.players[nextIdx].id;
+        renderPlayerUI();
+      }
+    }
+
+    function awardPoints(pts, isCorrect = true) {
+      const p = getActivePlayer();
+      if (isCorrect) {
+        p.streak = (p.streak || 0) + 1;
+        const streakBonus = p.streak >= 3 ? 25 : 0;
+        const total = pts + streakBonus;
+        p.score += total;
+        p.correct += 1;
+        sfxCorrect();
+        showFloatPoints(`+${total} т. за ${p.avatar} ${p.name}!`);
+      } else {
+        p.streak = 0;
+        sfxWrong();
+      }
+      savePlayers();
+      renderPlayerUI();
+    }
+
+    function showFloatPoints(text) {
+      const el = document.createElement('div');
+      el.className = 'float-pts';
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1350);
+    }
+
+    function getRankInfo(score) {
+      if (score >= 2000) return { title: 'Ниво 5: Легенда на Земята 👑', pct: 100 };
+      if (score >= 1200) return { title: 'Ниво 4: Главен географ 🛰️', pct: Math.min(100, ((score - 1200) / 800) * 100) };
+      if (score >= 700) return { title: 'Ниво 3: Океанограф и климатолог 🌊', pct: ((score - 700) / 500) * 100 };
+      if (score >= 300) return { title: 'Ниво 2: Млад синоптик ⛈️', pct: ((score - 300) / 400) * 100 };
+      return { title: 'Ниво 1: Млад изследовател 🧭', pct: Math.max(8, (score / 300) * 100) };
+    }
+
+    function renderPlayerUI() {
+      const p = getActivePlayer();
+      document.getElementById('activePlayerLabel').textContent = `${p.avatar} ${p.name}`;
+      document.getElementById('activeScoreLabel').textContent = `${p.score} т.`;
+      document.getElementById('activeStreakLabel').textContent = `🔥 Серия: ${p.streak || 0}`;
+      const rank = getRankInfo(p.score);
+      document.getElementById('activeRankLabel').textContent = rank.title;
+      document.getElementById('rankBarFill').style.width = rank.pct + '%';
+
+      const chips = document.getElementById('playerChips');
+      chips.innerHTML = state.players.map(pl =>
+        `<button type="button" class="p-chip ${pl.id === p.id ? 'active' : ''}" onclick="switchPlayer('${pl.id}')">${pl.avatar} ${pl.name} • ${pl.score} т.</button>`
+      ).join('');
+
+      // Leaderboard
+      const sorted = [...state.players].sort((a, b) => b.score - a.score);
+      const tbody = document.getElementById('leaderboardBody');
+      tbody.innerHTML = sorted.map((pl, i) => {
+        const medal = i === 0 ? '🥇 1.' : i === 1 ? '🥈 2.' : i === 2 ? '🥉 3.' : `${i + 1}.`;
+        return `<tr>
+          <td><b>${medal}</b></td>
+          <td>${pl.avatar} <b>${pl.name}</b></td>
+          <td>${pl.correct}</td>
+          <td><b style="color:var(--primary)">${pl.score} т.</b></td>
+        </tr>`;
+      }).join('');
+    }
+
+    function resetLeaderboard() {
+      state.players = [{ id: 'guest', name: 'Гост изследовател', avatar: '🌍', score: 0, correct: 0, streak: 0 }];
+      state.activePlayerId = 'guest';
+      savePlayers();
+      renderPlayerUI();
+    }
+
+    // ==================== CUSTOMIZER ====================
+    function toggleCustomizer() {
+      document.getElementById('customizerPanel').classList.toggle('open');
+    }
+
+    function setTheme(cls) {
+      document.body.className = cls;
+      document.documentElement.style.removeProperty('--primary');
+      document.documentElement.style.removeProperty('--primary-dark');
+      document.documentElement.style.removeProperty('--primary-light');
+      sfxClick();
+    }
+
+    function setCustomColor(hex) {
+      document.body.className = '';
+      document.documentElement.style.setProperty('--primary', hex);
+      document.documentElement.style.setProperty('--primary-dark', hex);
+      sfxClick();
+    }
+
+    function uploadBg(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.body.style.backgroundImage = `url('${e.target.result}')`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearBg() {
+      document.body.style.backgroundImage = 'none';
+    }
+
+    // ==================== SVG ILLUSTRATIONS ====================
+    function getTopicSvg(type) {
+      if (type === 'layers') {
+        return `<svg viewBox="0 0 600 130" width="100%" height="125">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="30%" stop-color="#0284c7"/>
+              <stop offset="65%" stop-color="#1e3a8a"/>
+              <stop offset="100%" stop-color="#090d16"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="130" fill="url(#skyG)"/>
+          <circle cx="30" cy="65" r="46" fill="#10b981"/>
+          <path d="M15,45 Q35,55 25,85 Q10,75 15,45 Z" fill="#047857"/>
+          <line x1="115" y1="0" x2="115" y2="130" stroke="rgba(255,255,255,0.35)" stroke-dasharray="4"/>
+          <line x1="230" y1="0" x2="230" y2="130" stroke="rgba(255,255,255,0.35)" stroke-dasharray="4"/>
+          <line x1="345" y1="0" x2="345" y2="130" stroke="rgba(255,255,255,0.35)" stroke-dasharray="4"/>
+          <line x1="470" y1="0" x2="470" y2="130" stroke="rgba(255,255,255,0.35)" stroke-dasharray="4"/>
+          <text x="65" y="24" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Тропосфера</text>
+          <text x="65" y="114" fill="#e0f2fe" font-size="10" text-anchor="middle">0–18 km ☁️</text>
+          <text x="172" y="24" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Стратосфера</text>
+          <text x="172" y="114" fill="#fde047" font-size="10" text-anchor="middle">Озон (O₃) 🛡️</text>
+          <text x="287" y="24" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Мезосфера</text>
+          <text x="287" y="114" fill="#bae6fd" font-size="10" text-anchor="middle">-90°C ☄️</text>
+          <text x="407" y="24" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Термосфера</text>
+          <text x="407" y="114" fill="#6ee7b7" font-size="10" text-anchor="middle">Сияния 🌌</text>
+          <text x="535" y="24" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">Екзосфера</text>
+          <text x="535" y="114" fill="#cbd5e1" font-size="10" text-anchor="middle">Космос 🛰️</text>
+        </svg>`;
+      }
+      if (type === 'weather') {
+        return `<svg viewBox="0 0 600 130" width="100%" height="125">
+          <rect width="600" height="130" fill="#e0f2fe"/>
+          <circle cx="85" cy="48" r="24" fill="#facc15"/>
+          <path d="M160,72 Q175,45 205,52 Q225,38 248,55 Q270,58 265,78 L160,78 Z" fill="#94a3b8"/>
+          <line x1="185" y1="84" x2="178" y2="105" stroke="#0284c7" stroke-width="3"/>
+          <line x1="215" y1="84" x2="208" y2="105" stroke="#0284c7" stroke-width="3"/>
+          <line x1="245" y1="84" x2="238" y2="105" stroke="#0284c7" stroke-width="3"/>
+          <path d="M330,65 Q380,35 430,65 T530,65" fill="none" stroke="#ef4444" stroke-width="4"/>
+          <path d="M330,88 Q380,58 430,88 T530,88" fill="none" stroke="#0284c7" stroke-width="4"/>
+          <text x="430" y="28" fill="#0f172a" font-size="12" font-weight="bold" text-anchor="middle">Динамика на атмосферата: Време и климат</text>
+          <text x="430" y="116" fill="#334155" font-size="11" text-anchor="middle">Високо налягане (В) ➔ Ниско налягане (Н)</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 600 130" width="100%" height="125">
+        <rect width="600" height="130" fill="#ecfeff"/>
+        <circle cx="70" cy="36" r="20" fill="#f59e0b"/>
+        <polygon points="430,110 495,28 560,110" fill="#64748b"/>
+        <polygon points="473,55 495,28 517,55" fill="#ffffff"/>
+        <rect x="0" y="95" width="440" height="35" fill="#0284c7"/>
+        <path d="M120,90 C120,55 180,45 230,45" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="5"/>
+        <text x="175" y="36" fill="#0369a1" font-size="11" font-weight="bold" text-anchor="middle">1. Изпарение ⬆️</text>
+        <text x="315" y="36" fill="#0369a1" font-size="11" font-weight="bold" text-anchor="middle">2. Кондензация ☁️</text>
+        <text x="415" y="58" fill="#0369a1" font-size="11" font-weight="bold" text-anchor="middle">3. Валежи 🌧️</text>
+        <text x="210" y="117" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">Световен океан (71% от Земята • 97,5% солена вода)</text>
+      </svg>`;
+    }
+
+    // ==================== FILTERED POOL ====================
+    function getFilteredQuestions() {
+      if (state.topic === 'all') return QUESTIONS;
+      return QUESTIONS.filter(q => q.t === state.topic);
+    }
+
+    function setTopic(t, btn) {
+      state.topic = t;
+      document.querySelectorAll('.topic-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      sfxClick();
+      initCurrentGame();
+    }
+
+    // ==================== RENDER GAMES SWITCHER ====================
+    function renderGamesSwitcher() {
+      const grid = document.getElementById('gamesGrid');
+      grid.innerHTML = GAMES.map(g => `
+        <button type="button" class="game-tab ${state.game === g.id ? 'active' : ''}" onclick="selectGame('${g.id}')">
+          <span class="ico">${g.ico}</span>
+          <div>
+            <b>${g.name}</b>
+            <small>${g.desc}</small>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectGame(id) {
+      clearInterval(state.flashTimer);
+      clearInterval(state.cloudTimer);
+      state.game = id;
+      sfxClick();
+      renderGamesSwitcher();
+      initCurrentGame();
+    }
+
+    function initCurrentGame() {
+      const g = state.game;
+      if (g === 'box') initBoxGame();
+      else if (g === 'wheel') initWheelGame();
+      else if (g === 'gameshow') initGameshow();
+      else if (g === 'match') initMatchGame();
+      else if (g === 'diagram') initDiagramGame();
+      else if (g === 'escape') initEscapeGame();
+      else if (g === 'memory') initMemoryGame();
+      else if (g === 'balloon') initBalloonGame();
+      else if (g === 'cloud') initCloudGame();
+      else if (g === 'flash') initFlashGame();
+    }
+
+    // ==================== 1. WORDWALL OPEN THE BOX (20 BOXES) ====================
+    function initBoxGame() {
+      const pool = [...getFilteredQuestions()].sort(() => Math.random() - 0.5);
+      const specials = [
+        { type: '2x', label: '2X ТОЧКИ', pts: 200 },
+        { type: 'bonus', label: 'БОНУС +150', pts: 150 },
+        { type: 'mystery', label: 'ЗАГАДКА', pts: 250 },
+        { type: '2x', label: '2X ТОЧКИ', pts: 200 }
+      ];
+      const colors = ['c1', 'c2', 'c3', 'c4', 'c5'];
+      state.boxes = Array.from({ length: 20 }, (_, i) => {
+        const q = pool[i % pool.length];
+        const spec = i === 3 ? specials[0] : i === 8 ? specials[1] : i === 14 ? specials[2] : i === 18 ? specials[3] : null;
+        return {
+          num: i + 1,
+          opened: false,
+          color: colors[i % colors.length],
+          question: q,
+          special: spec
+        };
+      });
+      renderBoxGame();
+    }
+
+    function renderBoxGame() {
+      const openedCount = state.boxes.filter(b => b.opened).length;
+      const stage = document.getElementById('gameStage');
+      stage.innerHTML = `
+        <div class="hud">
+          <div class="hud-stats">
+            <span class="hud-badge">📦 Отваряне на кутията (Wordwall)</span>
+            <span class="hud-badge">✅ Отворени: ${openedCount} / 20</span>
+          </div>
+          <button class="btn btn-primary" onclick="initBoxGame()">🔄 Разбъркай кутиите</button>
+        </div>
+        <div class="ww-classroom">
+          <div class="boxes-grid">
+            ${state.boxes.map((b, idx) => `
+              <div class="ww-box ${b.color} ${b.opened ? 'opened' : ''}" onclick="openBox(${idx})">
+                ${b.opened ? '✔' : b.num}
+                <small>${b.opened ? 'Готово' : (b.special ? '⭐ Бонус' : 'Отвори')}</small>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openBox(idx) {
+      const box = state.boxes[idx];
+      if (!box || box.opened) return;
+      sfxClick();
+      const q = box.question;
+      const pts = box.special ? box.special.pts : 100;
+      const letters = ['А', 'Б', 'В', 'Г'];
+      const modal = document.getElementById('modalContent');
+      modal.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="q-topic-tag">📦 Кутия №${box.num} • ${q.topic}</span>
+          <span class="hud-badge" style="background:#fef3c7; color:#92400e;">Награда: +${pts} т.</span>
+        </div>
+        <div class="q-visual">${getTopicSvg(q.svg)}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="options-grid" id="boxOpts">
+          ${q.opts.map((o, i) => `
+            <button type="button" class="opt-btn" onclick="answerBox(${idx}, ${i}, ${pts})">
+              <span class="opt-letter">${letters[i]}</span>
+              <span>${o}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="boxFeedback"></div>
+      `;
+      document.getElementById('modalBackdrop').classList.add('show');
+    }
+
+    function answerBox(boxIdx, optIdx, pts) {
+      const box = state.boxes[boxIdx];
+      const q = box.question;
+      const btns = document.querySelectorAll('#boxOpts .opt-btn');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.ans) b.classList.add('correct');
+        else if (i === optIdx) b.classList.add('wrong');
+      });
+      const ok = optIdx === q.ans;
+      awardPoints(pts, ok);
+      box.opened = true;
+      document.getElementById('boxFeedback').innerHTML = `
+        <div class="explain-box">
+          <b>${ok ? '🎉 Браво! Верен отговор!' : '❌ Неточно!'}</b> ${q.exp}
+        </div>
+        <div style="text-align:right; margin-top:12px;">
+          <button class="btn btn-primary" onclick="closeBoxModal()">Продължи към кутиите ➡️</button>
+        </div>
+      `;
+    }
+
+    function closeBoxModal() {
+      document.getElementById('modalBackdrop').classList.remove('show');
+      rotatePlayerIfEnabled();
+      renderBoxGame();
+    }
+
+    // ==================== 2. RANDOM WHEEL ====================
+    function initWheelGame() {
+      const wheelColors = ['#0284c7', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#06b6d4', '#ef4444', '#84cc16'];
+      const sliceDeg = 360 / wheelColors.length;
+      let paths = '';
+      wheelColors.forEach((col, i) => {
+        const a1 = (i * sliceDeg - 90) * Math.PI / 180;
+        const a2 = ((i + 1) * sliceDeg - 90) * Math.PI / 180;
+        const x1 = 150 + 140 * Math.cos(a1);
+        const y1 = 150 + 140 * Math.sin(a1);
+        const x2 = 150 + 140 * Math.cos(a2);
+        const y2 = 150 + 140 * Math.sin(a2);
+        const tx = 150 + 92 * Math.cos((a1 + a2) / 2);
+        const ty = 150 + 92 * Math.sin((a1 + a2) / 2);
+        paths += `<path d="M150,150 L${x1},${y1} A140,140 0 0,1 ${x2},${y2} Z" fill="${col}" stroke="#fff" stroke-width="2"/>`;
+        paths += `<text x="${tx}" y="${ty}" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle" dominant-baseline="middle">№${i + 1}</text>`;
+      });
+
+      document.getElementById('gameStage').innerHTML = `
+        <div class="hud">
+          <span class="hud-badge">🎡 Случайно колело на знанията</span>
+          <button class="btn btn-primary" onclick="spinWheel()">🎯 Завърти колелото!</button>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <svg id="wheelSvg" viewBox="0 0 300 300" style="transform: rotate(${state.wheelAngle}deg)">
+            ${paths}
+            <circle cx="150" cy="150" r="26" fill="#fff" stroke="#0f172a" stroke-width="3"/>
+            <text x="150" y="155" font-size="16" text-anchor="middle">🌍</text>
+          </svg>
+          <button class="btn btn-accent" style="font-size:1rem; padding:12px 24px;" onclick="spinWheel()">🎲 ЗАВЪРТИ КОЛЕЛОТО</button>
+          <div id="wheelQuestionArea" style="width:100%;"></div>
+        </div>
+      `;
+    }
+
+    function spinWheel() {
+      if (state.wheelSpinning) return;
+      state.wheelSpinning = true;
+      sfxClick();
+      const extra = 1440 + Math.floor(Math.random() * 720);
+      state.wheelAngle += extra;
+      const svg = document.getElementById('wheelSvg');
+      if (svg) svg.style.transform = `rotate(${state.wheelAngle}deg)`;
+      setTimeout(() => {
+        state.wheelSpinning = false;
+        const pool = getFilteredQuestions();
+        const q = pool[Math.floor(Math.random() * pool.length)];
+        renderInlineQuestion('wheelQuestionArea', q, 120, () => {
+          document.getElementById('wheelQuestionArea').innerHTML = '';
+        });
+      }, 4100);
+    }
+
+    // ==================== 3. GAMESHOW QUIZ ====================
+    function initGameshow() {
+      state.gsRound = 0;
+      state.gsUsed5050 = false;
+      state.gsUsed2x = false;
+      state.gsDoubleActive = false;
+      renderGameshowRound();
+    }
+
+    function renderGameshowRound() {
+      const pool = getFilteredQuestions();
+      const q = pool[state.gsRound % pool.length];
+      const basePts = (state.gsRound + 1) * 50;
+      const letters = ['А', 'Б', 'В', 'Г'];
+      document.getElementById('gameStage').innerHTML = `
+        <div class="hud">
+          <div class="hud-stats">
+            <span class="hud-badge">🎬 Gameshow • Рунд ${state.gsRound + 1} / 10</span>
+            <span class="hud-badge" style="background:#fef3c7; color:#92400e;">Залог: ${state.gsDoubleActive ? basePts * 2 : basePts} т.</span>
+          </div>
+          <div class="hud-stats">
+            <button class="btn" ${state.gsUsed5050 ? 'disabled style="opacity:0.45"' : ''} onclick="use5050(${q.ans})">✂️ Жокер 50:50</button>
+            <button class="btn btn-accent" ${state.gsUsed2x ? 'disabled style="opacity:0.45"' : ''} onclick="use2x()">⚡ Жокер 2X</button>
+          </div>
+        </div>
+        <div class="q-card">
+          <span class="q-topic-tag">${q.topic}</span>
+          <div class="q-visual">${getTopicSvg(q.svg)}</div>
+          <div class="q-text">${q.q}</div>
+          <div class="options-grid" id="gsOpts">
+            ${q.opts.map((o, i) => `
+              <button type="button" class="opt-btn" data-idx="${i}" onclick="answerGameshow(${i}, ${q.ans}, ${basePts})">
+                <span class="opt-letter">${letters[i]}</span><span>${o}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="gsFeed"></div>
+        </div>
+      `;
+    }
+
+    function use5050(correctIdx) {
+      if (state.gsUsed5050) return;
+      state.gsUsed5050 = true;
+      sfxClick();
+      const wrongIndices = [0, 1, 2, 3].filter(i => i !== correctIdx).sort(() => Math.random() - 0.5).slice(0, 2);
+      document.querySelectorAll('#gsOpts .opt-btn').forEach(btn => {
+        const idx = Number(btn.dataset.idx);
+        if (wrongIndices.includes(idx)) {
+          btn.disabled = true;
+          btn.style.opacity = '0.25';
+        }
+      });
+    }
+
+    function use2x() {
+      if (state.gsUsed2x) return;
+      state.gsUsed2x = true;
+      state.gsDoubleActive = true;
+      sfxClick();
+      renderGameshowRound();
+    }
+
+    function answerGameshow(pick, ans, basePts) {
+      const pool = getFilteredQuestions();
+      const q = pool[state.gsRound % pool.length];
+      document.querySelectorAll('#gsOpts .opt-btn').forEach(btn => {
+        const idx = Number(btn.dataset.idx);
+        btn.disabled = true;
+        if (idx === ans) btn.classList.add('correct');
+        else if (idx === pick) btn.classList.add('wrong');
+      });
+      const pts = state.gsDoubleActive ? basePts * 2 : basePts;
+      state.gsDoubleActive = false;
+      const ok = pick === ans;
+      awardPoints(pts, ok);
+      document.getElementById('gsFeed').innerHTML = `
+        <div class="explain-box"><b>${ok ? '🎉 Точен отговор!' : '❌ Грешен отговор!'}</b> ${q.exp}</div>
+        <div style="text-align:right; margin-top:12px;">
+          <button class="btn btn-primary" onclick="nextGameshow()">${state.gsRound < 9 ? 'Следващ рунд ➡️' : 'Започни отново 🔄'}</button>
+        </div>
+      `;
+    }
+
+    function nextGameshow() {
+      rotatePlayerIfEnabled();
+      if (state.gsRound < 9) {
+        state.gsRound++;
+        renderGameshowRound();
+      } else {
+        initGameshow();
+      }
+    }
+
+    // ==================== 4. MATCHING PAIRS (3 LEVELS) ====================
+    const MATCH_LEVELS = [
+      {
+        title: 'Ниво 1: Слоеве и състав на атмосферата',
+        pairs: [
+          { l: 'Тропосфера', r: 'Най-ниският слой, където се образуват облаците и времето' },
+          { l: 'Стратосфера', r: 'Съдържа защитния озонов слой (O₃)' },
+          { l: 'Азот (78%)', r: 'Газът с най-голям дял във въздуха' },
+          { l: 'Мезосфера', r: 'Най-студеният слой (-90 °C), в който изгарят метеорити' },
+          { l: 'Термосфера', r: 'Слой на полярните сияния и орбиталните станции' }
+        ]
+      },
+      {
+        title: 'Ниво 2: Времето, ветровете и климатът',
+        pairs: [
+          { l: 'Барометър', r: 'Уред за измерване на атмосферното налягане' },
+          { l: 'Анемометър', r: 'Уред за измерване на скоростта на вятъра' },
+          { l: 'Мусони', r: 'Сезонни ветрове, сменящи посоката си два пъти годишно' },
+          { l: 'Пасати', r: 'Постоянни ветрове от тропиците към Екватора' },
+          { l: 'Изобари', r: 'Линии на синоптична карта с еднакво налягане' }
+        ]
+      },
+      {
+        title: 'Ниво 3: Хидросферата и океаните',
+        pairs: [
+          { l: '71% от Земята', r: 'Площта, заета от Световния океан' },
+          { l: '2,5% сладка вода', r: 'Делът на сладката вода от всичката вода на планетата' },
+          { l: 'Кондензация', r: 'Преминаване на водните пари в течни капки (облаци)' },
+          { l: 'Гълфстрийм', r: 'Мощно топло течение в Атлантическия океан' },
+          { l: 'Марианска падина', r: 'Най-дълбокото място в Световния океан (11 022 m)' }
+        ]
+      }
+    ];
+
+    function initMatchGame() {
+      state.matchSelLeft = null;
+      state.matchDone = [];
+      renderMatchGame();
+    }
+
+    function renderMatchGame() {
+      const lvl = MATCH_LEVELS[state.matchLevel];
+      const rightShuffled = [...lvl.pairs].sort((a, b) => a.r.localeCompare(b.r));
+      document.getElementById('gameStage').innerHTML = `
+        <div class="hud">
+          <div class="hud-stats">
+            <span class="hud-badge">🔗 ${lvl.title}</span>
+            <span class="hud-badge">✅ Съвпадения: ${state.matchDone.length} / ${lvl.pairs.length}</span>
+          </div>
+          <div class="hud-stats">
+            ${MATCH_LEVELS.map((_, i) => `<button class="btn ${state.matchLevel === i ? 'btn-primary' : ''}" onclick="setMatchLvl(${i})">Ниво ${i + 1}</button>`).join('')}
+          </div>
+        </div>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">1️⃣ Избери понятие отляво, след това 2️⃣ избери вярното му определение отдясно:</p>
+        <div class="match-cols">
+          <div>
+            ${lvl.pairs.map((p, i) => {
+              const done = state.matchDone.includes(p.l);
+              const sel = state.matchSelLeft === p.l;
+              return `<div class="match-item ${done ? 'matched' : ''} ${sel ? 'selected' : ''}" onclick="pickMatchLeft('${p.l.replace(/'/g, "\\'")}')">${done ? '✅ ' : ''}${p.l}</div>`;
+            }).join('')}
+          </div>
+          <div>
+            ${rightShuffled.map(p => {
+              const done = state.matchDone.includes(p.l);
+              return `<div class="match-item ${done ? 'matched' : ''}" onclick="pickMatchRight('${p.l.replace(/'/g, "\\'")}')">${done ? '✅ ' : ''}${p.r}</div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setMatchLvl(i) {
+      state.matchLevel = i;
+      initMatchGame();
+    }
+
+    function pickMatchLeft(key) {
+      if (state.matchDone.includes(key)) return;
+      state.matchSelLeft = key;
+      sfxClick();
+      renderMatchGame();
+    }
+
+    function pickMatchRight(targetKey) {
+      if (!state.matchSelLeft || state.matchDone.includes(targetKey)) return;
+      if (state.matchSelLeft === targetKey) {
+        state.matchDone.push(targetKey);
+        state.matchSelLeft = null;
+        awardPoints(80, true);
+        rotatePlayerIfEnabled();
+      } else {
+        state.matchSelLeft = null;
+        awardPoints(0, false);
+      }
+      renderMatchGame();
+    }
+
+    // ==================== 5. DIAGRAMS & WEATHER FORECASTER ====================
+    function initDiagramGame() {
+      renderDiagramMission();
+    }
+
+    function renderDiagramMission() {
+      const stage = document.getElementById('gameStage');
+      if (state.diagMission === 0) {
+        stage.innerHTML = `
+          <div class="hud">
+            <span class="hud-badge">🌦️ Мисия 1/2: Състави прогноза за времето (Синоптик)</span>
+            <button class="btn btn-primary" onclick="state.diagMission=1; renderDiagramMission()">Към Мисия 2 (Кръговрат на водата) ➡️</button>
+          </div>
+          <p style="margin-bottom:12px; font-weight:700;">Разчети синоптичните данни за 3 града в България и избери точната прогноза:</p>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px; margin-bottom:16px;">
+            <div style="padding:14px; border-radius:14px; background:var(--bg); border:1.5px solid var(--border);">
+              <b>🏙️ София (550 m н.в.)</b><br/>
+              <span style="font-size:1.5rem;">⛅ 14°C</span> • Вятър: 4 m/s • Налягане: 1012 hPa<br/>
+              <small style="color:var(--muted);">Променлива облачност, свежо</small>
+            </div>
+            <div style="padding:14px; border-radius:14px; background:var(--bg); border:1.5px solid var(--border);">
+              <b>🌊 Варна (0 m н.в.)</b><br/>
+              <span style="font-size:1.5rem;">☀️ 21°C</span> • Източен бриз • Налягане: 1022 hPa<br/>
+              <small style="color:var(--muted);">Антициклон, слънчево и тихо</small>
+            </div>
+            <div style="padding:14px; border-radius:14px; background:var(--bg); border:1.5px solid var(--border);">
+              <b>🏔️ Връх Мусала (2925 m)</b><br/>
+              <span style="font-size:1.5rem;">❄️ -2°C</span> • Силен вятър 16 m/s<br/>
+              <small style="color:var(--muted);">Понижение с ~0,6°C на 100 m</small>
+            </div>
+          </div>
+          <div class="q-text">Защо във Варна (1022 hPa) времето е ясно и слънчево, а на връх Мусала е с 23 °C по-студено?</div>
+          <div class="options-grid" id="diagOpts">
+            <button class="opt-btn" onclick="checkDiag(this, true)"><span class="opt-letter">А</span>Антициклонът носи ясно време, а температурата в тропосферата спада с височината</button>
+            <button class="opt-btn" onclick="checkDiag(this, false)"><span class="opt-letter">Б</span>Защото Варна е в стратосферата, а Мусала е в мезосферата</button>
+          </div>
+          <div id="diagFeed"></div>
+        `;
+      } else {
+        stage.innerHTML = `
+          <div class="hud">
+            <span class="hud-badge">💧 Мисия 2/2: Интерактивна схема на кръговрата на водата</span>
+            <button class="btn" onclick="state.diagMission=0; renderDiagramMission()">⬅️ Мисия 1 (Синоптик)</button>
+          </div>
+          <div class="q-visual">${getTopicSvg('hydro')}</div>
+          <div class="q-text">Подреди правилно 4-те последователни етапа от кръговрата на водата в природата:</div>
+          <div class="options-grid" id="diagOpts">
+            <button class="opt-btn" onclick="checkDiag(this, false)"><span class="opt-letter">А</span>Валежи ➔ Изпарение ➔ Отток ➔ Кондензация</button>
+            <button class="opt-btn" onclick="checkDiag(this, true)"><span class="opt-letter">Б</span>Изпарение от океана ➔ Кондензация в облаци ➔ Валежи ➔ Повърхностен и подземен отток</button>
+          </div>
+          <div id="diagFeed"></div>
+        `;
+      }
+    }
+
+    function checkDiag(btn, ok) {
+      document.querySelectorAll('#diagOpts .opt-btn').forEach(b => b.disabled = true);
+      btn.classList.add(ok ? 'correct' : 'wrong');
+      awardPoints(120, ok);
+      rotatePlayerIfEnabled();
+      document.getElementById('diagFeed').innerHTML = `<div class="explain-box">${ok ? '🎉 Отлична работа на синоптика и хидролога!' : '❌ Пробвай другия отговор в следващия опит!'}</div>`;
+    }
+
+    // ==================== 6. GEOGRAPHY ESCAPE ROOM ====================
+    const ESCAPE_ROOMS = [
+      { title: 'Стая 1: Обсерватория „Връх Мусала“ 🏔️', riddle: 'За да отключиш първата цифра от кода на изследователя, пресметни: Колко е процентът на АЗОТА в земната атмосфера, делен на 11? (78 ≈ 77 → 77 / 11 = ?)', hint: 'Азотът е 78% от атмосферата. Първата цифра е 7.', code: '7' },
+      { title: 'Стая 2: Стратосферна капсула 🛰️', riddle: 'Колко са основните климатични пояси на Земята (екваториален, тропичен, умерен, полярен), умножени по 2?', hint: '4 основни пояса × 2 = 8.', code: '8' },
+      { title: 'Стая 3: Батискаф в Марианската падина 🌊', riddle: 'Колко процента от сладката вода на Земята е закръглено (2,5% ≈ 2%)? Въведи цифрата 2:', hint: 'Сладката вода е 2,5% от всичката вода на планетата.', code: '2' }
+    ];
+
+    function initEscapeGame() {
+      state.escRoom = 0;
+      state.escSolved = [false, false, false];
+      renderEscapeGame();
+    }
+
+    function renderEscapeGame() {
+      const r = ESCAPE_ROOMS[state.escRoom];
+      document.getElementById('gameStage').innerHTML = `
+        <div class="hud">
+          <span class="hud-badge">🔐 Географска Escape Room • Отключи сейфа</span>
+          <span class="hud-badge">Кодови цифри: ${state.escSolved[0] ? '7' : '❓'} - ${state.escSolved[1] ? '8' : '❓'} - ${state.escSolved[2] ? '2' : '❓'} - 1</span>
+        </div>
+        <div class="q-card">
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            ${ESCAPE_ROOMS.map((rm, i) => `<button class="btn ${state.escRoom === i ? 'btn-primary' : ''}" onclick="state.escRoom=${i}; renderEscapeGame()">${state.escSolved[i] ? '🔓' : '🔒'} Стая ${i + 1}</button>`).join('')}
+          </div>
+          <div style="padding:18px; border-radius:16px; background:var(--bg); border:2px solid var(--primary);">
+            <h3 style="margin-bottom:8px;">${r.title}</h3>
+            <p style="line-height:1.5; margin-bottom:12px;">${r.riddle}</p>
+            <p style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">💡 Подсказка: ${r.hint}</p>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="text" id="escInput" class="input-box" style="max-width:120px; text-align:center; font-size:1.2rem;" maxlength="1" placeholder="?" />
+              <button class="btn btn-success" onclick="checkEscapeDigit()">🔑 Провери цифрата</button>
+            </div>
+          </div>
+          ${state.escSolved.every(Boolean) ? `
+            <div class="explain-box" style="margin-top:14px; background:#d1fae5; border-color:#10b981;">
+              <h3>🏆 СЕЙФЪТ Е ОТКЛЮЧЕН! Тайният код на изследователя е 7821!</h3>
+              <p>Ти премина успешно през атмосферата, климата и дълбините на хидросферата!</p>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function checkEscapeDigit() {
+      const val = document.getElementById('escInput').value.trim();
+      const r = ESCAPE_ROOMS[state.escRoom];
+      if (val === r.code) {
+        if (!state.escSolved[state.escRoom]) {
+          state.escSolved[state.escRoom] = true;
+          awardPoints(150, true);
+        }
+        if (state.escRoom < 2) state.escRoom++;
+        renderEscapeGame();
+      } else {
+        awardPoints(0, false);
+      }
+    }
+
+    // ==================== 7. MEMORY FLIP CARDS ====================
+    function initMemoryGame() {
+      const pairs = [
+        ['Тропосфера', '0–18 km (Времето)'],
+        ['Стратосфера', 'Озонов слой (O₃)'],
+        ['Азот', '78% от въздуха'],
+        ['Барометър', 'Атмосферно налягане'],
+        ['Световен океан', '71% от Земята'],
+        ['Сладка вода', '2,5% на планетата']
+      ];
+      let cards = [];
+      pairs.forEach((p, idx) => {
+        cards.push({ id: idx * 2, pair: idx, text: p[0] });
+        cards.push({ id: idx * 2 + 1, pair: idx, text: p[1] });
+      });
+      state.memCards = cards.sort(() => Math.random() - 0.5);
+      state.memFlipped = [];
+      state.memMatched = [];
+      renderMemoryGame();
+    }
+
+    function renderMemoryGame() {
+      document.getElementById('gameStage').innerHTML = `
+        <div class="hud">
+          <span class="hud-badge">🃏 Обърни плочките (Memory) • Двойки: ${state.memMatched.length / 2} / 6</span>
+          <button class="btn btn-primary" onclick="initMemoryGame()">🔄 Нова игра</button>
+        </div>
+        <div class="mem-grid">
+          ${state.memCards.map((c, idx) => {
+            const isDone = state.memMatched.includes(idx);
+            const isOpen = isDone || state.memFlipped.includes(idx);
+            return `<div class="mem-card ${isDone ? 'done' : isOpen ? 'flipped' : ''}" onclick="flipMemCard(${idx})">
+              ${isOpen ? c.text : '🌍 ?'}
+            </div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function flipMemCard(idx) {
+      if (state.memMatched.includes(idx) || state.memFlipped.includes(idx) || state.memFlipped.length >= 2) return;
+      sfxClick();
+      state.memFlipped.push(idx);
+      renderMemoryGame();
+      if (state.memFlipped.length === 2) {
+        const [i1, i2] = state.memFlipped;
+        if (state.memCards[i1].pair === state.memCards[i2].pair) {
+          setTimeout(() => {
+            state.memMatched.push(i1, i2);
+            state.memFlipped = [];
+            awardPoints(90, true);
+            rotatePlayerIfEnabled();
+            renderMemoryGame();
+          }, 450);
+        } else {
+          setTimeout(() => {
+            state.memFlipped = [];
+            sfxWrong();
+            renderMemoryGame();
+          }, 800);
+        }
+      }
+    }
+
+    // ==================== 8. BALLOON POP ====================
+    function initBalloonGame() {
+      const pool = getFilteredQuestions();
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      const balloonColors = ['#0284c7', '#10b981', '#f59e0b', '#ec4899'];
+      document.getElementById('gameStage').innerHTML = `
+        <div class="hud">
+          <span class="hud-badge">🎈 Спукай верния метеорологичен балон!</span>
+          <button class="btn btn-primary" onclick="initBalloonGame()">➡️ Следващ балон</button>
+        </div>
+        <div class="q-card">
+          <span class="q-topic-tag">${q.topic}</span>
+          <div class="q-text">${q.q}</div>
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:14px; margin-top:16px;">
+            ${q.opts.map((o, i) => `
+              <button type="button" onclick="popBalloon(this, ${i === q.ans})" style="background:${balloonColors[i]}; color:#fff; border:none; border-radius:40px 40px 26px 26px; padding:22px 16px; font-weight:800; font-size:0.95rem; cursor:pointer; box-shadow:0 10px 20px rgba(0,0,0,0.14); transition:transform 0.15s;">
+                🎈 ${o}
+              </button>
+            `).join('')}
+          </div>
+          <div id="balloonFeed"></div>
+        </div>
+      `;
+    }
+
+    function popBalloon(btn, ok) {
+      btn.style.transform = 'scale(0.88)';
+      btn.textContent = ok ? '💥 БРАВО! +100 т.' : '💨 ГРЕШЕН БАЛОН!';
+      awardPoints(100, ok);
+      rotatePlayerIfEnabled();
+      setTimeout(() => initBalloonGame(), 1000);
+    }
+
+    // ==================== 9. WHACK-A-CLOUD ====================
+    function initCloudGame() {
+      const items = [
+        { txt: 'Тропосфера', isAtmo: true },
+        { txt: 'Марианска падина', isAtmo: false },
+        { txt: 'Стратосфера (Озон)', isAtmo: true },
+        { txt: 'Гълфстрийм', isAtmo: false },
+        { txt: 'Азот 78%', isAtmo: true },
+        { txt: 'Соленост 35‰', isAtmo: false },
+        { txt: 'Мезосфера', isAtmo: true },
+        { txt: 'Езеро Байкал', isAtmo: false },
+        { txt: 'Барометър', isAtmo: true }
+      ];
+      document.getElementById('gameStage').innerHTML = `
+        <div class="hud">
+          <span class="hud-badge">☁️ Уцели облачето: Кликни само на термините за АТМОСФЕРАТА!</span>
+          <button class="btn btn-primary" onclick="initCloudGame()">🔄 Разбъркай</button>
+        </div>
+        <div class="cloud-grid">
+          ${items.sort(() => Math.random() - 0.5).map(it => `
+            <div class="cloud-hole" onclick="hitCloud(this, ${it.isAtmo})">
+              <div style="font-size:1.8rem;">☁️</div>
+              <div>${it.txt}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function hitCloud(el, ok) {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      el.style.background = ok ? '#10b981' : '#ef4444';
+      el.style.color = '#fff';
+      awardPoints(60, ok);
+      rotatePlayerIfEnabled();
+    }
+
+    // ==================== 10. LIGHTNING TRUE / FALSE ====================
+    const TF_STATEMENTS = [
+      { s: 'Азотът заема 78% от състава на земната атмосфера.', v: true },
+      { s: 'Озоновият слой се намира в тропосферата на 1 km височина.', v: false },
+      { s: 'Около 71% от повърхността на Земята е покрита с вода.', v: true },
+      { s: 'Сладката вода съставлява 50% от цялата вода на планетата.', v: false },
+      { s: 'Барометърът е уред за измерване на атмосферното налягане.', v: true },
+      { s: 'С увеличаване на височината в тропосферата температурата се понижава.', v: true },
+      { s: 'Тихият океан е най-малкият океан на Земята.', v: false },
+      { s: 'Мусоните са сезонни ветрове, които сменят посоката си два пъти годишно.', v: true },
+      { s: 'Кондензацията е превръщане на водните пари в течни капки (облаци).', v: true },
+      { s: 'Времето и климатът означават едно и също нещо.', v: false }
+    ];
+
+    let tfIdx = 0;
+    function initFlashGame() {
+      tfIdx = 0;
+      state.flashTime = 60;
+      clearInterval(state.flashTimer);
+      renderFlashCard();
+      state.flashTimer = setInterval(() => {
+        state.flashTime--;
+        const el = document.getElementById('flashTimerLbl');
+        if (el) el.textContent = `⏱️ Остават: ${state.flashTime} сек.`;
+        if (state.flashTime <= 0) {
+          clearInterval(state.flashTimer);
+          document.getElementById('gameStage').innerHTML = `
+            <div style="text-align:center; padding:40px 16px;">
+              <h2>⚡ Времето изтече!</h2>
+              <p style="margin:10px 0 18px;">Провери общия си резултат в Таблото по-долу!</p>
+              <button class="btn btn-primary" onclick="initFlashGame()">🔄 Играй отново</button>
+            </div>
+          `;
+        }
+      }, 1000);
+    }
+
+    function renderFlashCard() {
+      const item = TF_STATEMENTS[tfIdx % TF_STATEMENTS.length];
+      document.getElementById('gameStage').innerHTML = `
+        <div class="hud">
+          <span class="hud-badge">⚡ Светкавица: Вярно или Невярно</span>
+          <span class="hud-badge" id="flashTimerLbl">⏱️ Остават: ${state.flashTime} сек.</span>
+        </div>
+        <div class="q-card" style="text-align:center; padding:24px 12px;">
+          <div style="font-size:1.25rem; font-weight:800; margin-bottom:22px; line-height:1.45;">„${item.s}“</div>
+          <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+            <button class="btn btn-success" style="font-size:1.1rem; padding:14px 28px;" onclick="answerFlash(true)">✅ ВЯРНО</button>
+            <button class="btn" style="background:#ef4444; color:#fff; font-size:1.1rem; padding:14px 28px;" onclick="answerFlash(false)">❌ НЕВЯРНО</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerFlash(choice) {
+      const item = TF_STATEMENTS[tfIdx % TF_STATEMENTS.length];
+      awardPoints(75, choice === item.v);
+      rotatePlayerIfEnabled();
+      tfIdx++;
+      renderFlashCard();
+    }
+
+    // Helper for inline question (Wheel)
+    function renderInlineQuestion(containerId, q, pts, onNext) {
+      const letters = ['А', 'Б', 'В', 'Г'];
+      const el = document.getElementById(containerId);
+      el.innerHTML = `
+        <div class="q-card" style="margin-top:14px; padding-top:14px; border-top:1.5px dashed var(--border);">
+          <span class="q-topic-tag">${q.topic}</span>
+          <div class="q-text">${q.q}</div>
+          <div class="options-grid" id="inlOpts">
+            ${q.opts.map((o, i) => `
+              <button type="button" class="opt-btn" onclick="checkInline(${i}, ${q.ans}, ${pts}, '${q.exp.replace(/'/g, "\\'")}')">
+                <span class="opt-letter">${letters[i]}</span><span>${o}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="inlFeed"></div>
+        </div>
+      `;
+    }
+
+    function checkInline(pick, ans, pts, exp) {
+      document.querySelectorAll('#inlOpts .opt-btn').forEach((b, i) => {
+        b.disabled = true;
+        if (i === ans) b.classList.add('correct');
+        else if (i === pick) b.classList.add('wrong');
+      });
+      const ok = pick === ans;
+      awardPoints(pts, ok);
+      rotatePlayerIfEnabled();
+      document.getElementById('inlFeed').innerHTML = `<div class="explain-box"><b>${ok ? '🎉 Браво!' : '❌ Неточно!'}</b> ${exp}</div>`;
+    }
+
+    // ==================== RUBRIC MODAL & FACTS ====================
+    function openRubricModal() {
+      sfxClick();
+      document.getElementById('modalContent').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3>📋 Критерии за оценяване на проекта (100 т.)</h3>
+          <button class="btn" onclick="document.getElementById('modalBackdrop').classList.remove('show')">✖</button>
+        </div>
+        <table>
+          <thead><tr><th>Критерий</th><th>Макс. точки</th></tr></thead>
+          <tbody>
+            <tr><td>Географска информация и точност</td><td><b>30 т.</b></td></tr>
+            <tr><td>Представяне на трите теми (Атмосфера, Време и климат, Хидросфера)</td><td><b>20 т.</b></td></tr>
+            <tr><td>Интерактивност и оригиналност (10 игри, колело, Escape Room)</td><td><b>25 т.</b></td></tr>
+            <tr><td>Визуално оформление и персонализация</td><td><b>15 т.</b></td></tr>
+            <tr><td>Самостоятелност и творчество</td><td><b>10 т.</b></td></tr>
+            <tr><td><b>ОБЩО</b></td><td><b>100 т.</b></td></tr>
+          </tbody>
+        </table>
+      `;
+      document.getElementById('modalBackdrop').classList.add('show');
+    }
+
+    function closeModalOnBg(e) {
+      if (e.target.id === 'modalBackdrop') {
+        document.getElementById('modalBackdrop').classList.remove('show');
+      }
+    }
+
+    function nextFact() {
+      state.factIdx = (state.factIdx + 1) % FACTS.length;
+      sfxClick();
+      document.getElementById('factCard').textContent = FACTS[state.factIdx];
+    }
+
+    // ==================== BOOT ====================
+    renderAvatarPicker();
+    renderPlayerUI();
+    renderGamesSwitcher();
+    initBoxGame();
+    document.getElementById('factCard').textContent = FACTS[0];
+  </script>
+</body>
+</html>
